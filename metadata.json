@@ -1,0 +1,6 @@
+{
+  "name": "HealthSlot",
+  "description": "Find doctors, check available timings, and book hospital and clinic appointments in Dehradun online.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

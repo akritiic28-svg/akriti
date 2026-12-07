@@ -1,0 +1,253 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private patient profile linked to Google Sign-In account.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the patient.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Patient full name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Patient verified Google email address.",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "description": "Indian mobile number for appointment reminders.",
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s]{0,20}$"
+        },
+        "locality": {
+          "type": "string",
+          "description": "Dehradun locality preference.",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Confirmed or cancelled hospital/clinic doctor appointment booked by a patient.",
+      "type": "object",
+      "properties": {
+        "patientId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the booking patient.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "patientName": {
+          "type": "string",
+          "description": "Name of the patient visiting the doctor.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "patientPhone": {
+          "type": "string",
+          "description": "10-digit contact phone number for clinic check-in.",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^[0-9+\\-\\s]{10,15}$"
+        },
+        "patientEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address of the booking account.",
+          "maxLength": 160
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "Identifier of the Dehradun doctor.",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "doctorName": {
+          "type": "string",
+          "description": "Full name of the doctor.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "specialty": {
+          "type": "string",
+          "description": "Medical specialty of the doctor.",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "hospitalId": {
+          "type": "string",
+          "description": "Identifier of the partner hospital or clinic.",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hospitalName": {
+          "type": "string",
+          "description": "Name of the hospital or clinic in Dehradun.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "hospitalLocality": {
+          "type": "string",
+          "description": "Dehradun neighborhood/road of the clinic.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "date": {
+          "type": "string",
+          "description": "Appointment date in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "timeSlot": {
+          "type": "string",
+          "description": "Human-readable appointment time slot.",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "slotLockId": {
+          "type": "string",
+          "description": "Deterministic slot lock document ID preventing double booking.",
+          "minLength": 5,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookingCode": {
+          "type": "string",
+          "description": "Short clinic check-in token code.",
+          "minLength": 4,
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "visitReason": {
+          "type": "string",
+          "description": "Brief optional note for the clinic desk.",
+          "maxLength": 240
+        },
+        "consultationFeeInr": {
+          "type": "number",
+          "description": "Consultation fee payable at the hospital/clinic in INR."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "cancelled", "completed"],
+          "description": "Current appointment status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "patientId",
+        "patientName",
+        "patientPhone",
+        "patientEmail",
+        "doctorId",
+        "doctorName",
+        "specialty",
+        "hospitalId",
+        "hospitalName",
+        "hospitalLocality",
+        "date",
+        "timeSlot",
+        "slotLockId",
+        "bookingCode",
+        "consultationFeeInr",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SlotLock": {
+      "title": "SlotLock",
+      "description": "Non-PII slot reservation lock preventing double-booking a doctor time slot.",
+      "type": "object",
+      "properties": {
+        "doctorId": {
+          "type": "string",
+          "description": "Doctor identifier.",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hospitalId": {
+          "type": "string",
+          "description": "Hospital identifier.",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "description": "Appointment date in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "timeSlot": {
+          "type": "string",
+          "description": "Booked time slot label.",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "appointmentId": {
+          "type": "string",
+          "description": "Associated appointment document ID.",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["doctorId", "hospitalId", "date", "timeSlot", "appointmentId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private patient profiles keyed by Firebase Auth UID."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Patient doctor appointments in Dehradun clinics and hospitals."
+    },
+    "/slotLocks/{slotLockId}": {
+      "schema": { "$ref": "#/entities/SlotLock" },
+      "description": "Non-PII slot availability locks to prevent double-booking."
+    }
+  }
+}
